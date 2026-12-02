@@ -1,4 +1,4 @@
-# Underground — ML Event Recommender, AI-Native, v1 then v2
+# Underground — ML Event Recommender, AI-Native
 
 A Denver music-event recommender you actually want to use. Built in Python with Pandas + scikit-learn, served with FastAPI, with a React front end later.
 
