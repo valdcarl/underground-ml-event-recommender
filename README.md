@@ -1,8 +1,6 @@
 # Underground — ML Event Recommender, AI-Native
 
-A Denver music-event recommender you actually want to use. Built in Python with Pandas + scikit-learn, served with FastAPI, with a React front end later.
-
-This is Project 2 from your locked study plan, tweaked to be AI-native so it helps at Meta *and* everywhere else.
+A Denver music-event recommender you actually want to use. Built in Python with Pandas + scikit-learn, served with FastAPI, with a React front end.
 
 ## v1 — Plain recommender (build this first)
 Content-based filtering: given events you liked, find similar events.
