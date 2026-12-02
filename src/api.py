@@ -1,7 +1,17 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.middleware.cors import CORSMiddleware
 from src.recommender import load_events, build_features, recommend
 
 app = FastAPI(title="Underground")
+
+# Add CORS middleware
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
 
 df = load_events()
 _, matrix = build_features(df)
@@ -26,4 +36,11 @@ def get_recommend(liked: str):
     return [
         {"id": int(r.id), "title": r.title, "genre": r.genre, "venue": r.venue, "price": int(r.price)}
         for r in recs.itertuples()
+    ]
+    
+@app.get("/events")
+def get_events():
+    return [
+        {"id": int(r.id), "title": r.title, "genre": r.genre, "venue": r.venue, "price": int(r.price)}
+        for r in df.itertuples()
     ]
