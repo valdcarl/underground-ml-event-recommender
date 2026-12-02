@@ -1,9 +1,4 @@
-"""ML Event Recommender — v1 starter.
-
-Step 1 for you: finish recommend().
-The loading + TF-IDF part is done. Your job is the ranking logic.
-Run: python -m src.recommender
-"""
+"""ML Event Recommender — v1 starter."""
 from pathlib import Path
 
 import pandas as pd
@@ -27,17 +22,13 @@ def build_features(df: pd.DataFrame):
 
 
 def recommend(df: pd.DataFrame, matrix, liked_ids: list[int], top_n: int = 5) -> pd.DataFrame:
-    """Return the top_n most similar events, excluding the liked ones.
-
-    TODO for you:
-    1. Find the row positions for liked_ids in df.
-    2. Average their TF-IDF vectors to make a user profile vector.
-    3. Compute cosine similarity between that profile and every event.
-    4. Sort, drop the liked events themselves, return the top_n rows.
-       Hint: cosine_similarity(profile, matrix) gives you scores.
-    """
-    # --- your code here ---
-    raise NotImplementedError("Finish recommend() — see the TODO above")
+    """Return the top_n most similar events, excluding the liked ones."""
+    liked_idx = df.index[df["id"].isin(liked_ids)].tolist()
+    profile = np.asarray(matrix[liked_idx].mean(axis=0))
+    scores = cosine_similarity(profile, matrix).flatten()
+    scores[liked_idx] = -1
+    top_idx = scores.argsort()[::-1][:top_n]
+    return df.iloc[top_idx]
 
 
 def main():
