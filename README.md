@@ -1,6 +1,9 @@
-# Underground — ML Event Recommender, AI-Native
+# Underground — ML Event Recommender
 
 A Denver music-event recommender you actually want to use. Built in Python with Pandas + scikit-learn, served with FastAPI, with a React front end.
+
+# WHY?
+Finding a good show/event curated to similar shows you can vouch for, a taste curated around your ideas, your pallet of music, Underground brings you one step closer without the constant scroll, you select, I deliver.
 
 ## v1 — Plain recommender (build this first)
 Content-based filtering: given events you liked, find similar events.
