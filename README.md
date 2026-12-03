@@ -39,4 +39,4 @@ python -m src.recommender
 4. Paste your output / any error back here and we'll debug it together.
 
 ## Data
-`data/events.csv` is a starter set of 24 Denver events — house, techno, indie, hip-hop, jazz — inspired by Spektral Groove / Quite Right style shows. Replace / expand it with real listings as you go, and note the source in the README.
+`data/events.csv` is a starter set of 24 Denver events — house, techno, indie, hip-hop, jazz — inspired by Spektral Groove / Quite Right style shows. Replace / expand it with real listings as you go, and note the source in the README..
