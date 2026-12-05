@@ -10,11 +10,9 @@ A Denver music-event recommender. Pick two events you like, and Underground reco
 
 Finding a good show/event curated to similar shows you can vouch for, a taste curated around your ideas, your pallet of music, Underground brings you one step closer without the constant scroll, you select, I deliver.
 
-Finding a good show in Denver usually means scrolling through a dozen listings with no sense of what matches your taste. Underground turns that taste into something measurable: the genre and tags of the events you liked, compared against every other event in the list.
-
 ## How it works
 
-This is content-based filtering, not collaborative filtering. There's no user history or ratings matrix here — and that's deliberate. With a small event list and a new user, collaborative filtering has nothing to work with (the cold-start problem). Content-based works from the first click.
+This is content-based filtering, not collaborative filtering. There's no user history or ratings matrix here and that's deliberate. With a small event list and a new user, collaborative filtering has nothing to work with content-based allows it to work from the first click.
 
 1. **Load** — `data/events.csv` is read into Pandas, 24 Denver events with title, genre, venue, tags, and price.
 2. **Turn words into numbers** — Each event's genre + tags become a TF-IDF vector. TF-IDF weighs words that are distinctive to an event (like "afro" or "vinyl") more than words that show up everywhere (like "live").
