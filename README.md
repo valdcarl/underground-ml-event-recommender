@@ -1,5 +1,7 @@
 # Underground — ML Event Recommender
 
+**Live demo:** https://underground-ml-event-recommender.vercel.app/
+
 A Denver music-event recommender you actually want to use. Built in Python with Pandas + scikit-learn, served with FastAPI, with a React front end.
 
 # WHY?
