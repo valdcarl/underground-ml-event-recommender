@@ -38,11 +38,10 @@ def main():
     _, matrix = build_features(df)
     print(f"Feature matrix shape: {matrix.shape}")
     print("\nNow try: recommend(df, matrix, liked_ids=[1, 5])")
-    try:
-        recs = recommend(df, matrix, liked_ids=[1, 5])
-        print(recs[["id", "title", "genre"]])
-    except NotImplementedError as e:
-        print(f"\nNext step: {e}")
+    
+    recs = recommend(df, matrix, liked_ids=[1, 5])
+    print("\nRecommended events for liked events [1, 5]:")
+    print(recs[["id", "title", "genre"]])
 
 
 if __name__ == "__main__":
