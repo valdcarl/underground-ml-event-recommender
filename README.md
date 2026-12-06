@@ -10,16 +10,17 @@ A Denver music-event recommender. Pick two events you like, and Underground reco
 
 Finding a good show/event curated to similar shows you can vouch for, a taste curated around your ideas, your pallet of music, Underground brings you one step closer without the constant scroll, you select, I deliver.
 
-## How it works
+## How it works --- with explanations <3
 
-This is content-based filtering, not collaborative filtering. There's no user history or ratings matrix here and that's deliberate. With a small event list and a new user, collaborative filtering has nothing to work with content-based allows it to work from the first click.
+This is content-based filtering, not collaborative filtering. There's no user history or ratings matrix here and that's deliberate. With a small event list and a new user, collaborative filtering has nothing to work with and being content-based allows it to work from the initial first glance/click.
 
-1. **Load** — `data/events.csv` is read into Pandas, 24 Denver events with title, genre, venue, tags, and price.
-2. **Turn words into numbers** — Each event's genre + tags become a TF-IDF vector. TF-IDF weighs words that are distinctive to an event (like "afro" or "vinyl") more than words that show up everywhere (like "live").
-3. **Build a taste profile** — The vectors of your two liked events are averaged into one profile vector. That average is your taste, in numbers.
-4. **Rank** — Every event is scored by cosine similarity to that profile, the two you liked are excluded, and the top 5 are returned.
+1. **Load** — `data/events.csv` is read into Pandas, 24 Denver events with title, genre, venue, tags, and price.  Simple enough, we use a Dataframe, add a new column, text, by combining 'genre' and 'tags' to each row, and our Machine Learning prowess part reads this in order to build features, this is explained further below.
+2. **Turn words into numbers** — Each event's genre + tags become a TF-IDF vector. TF-IDF weighs words that are distinctive to an event (like "afro" or "vinyl") more than words that show up everywhere (like "live"). TF-IDF is Term Frequency-Inverse Document Frequency it is a concept found a lot in NLP, it is just a fancy term that lets you consider the importance or 'frequency' of a word existing in a document regardless of how big the document is.  In the case of a music event recommender, words like "house" have a lot of frequency but little to no emphasis on importance, a term associated with a tag like "afro" associated with house or "progressive" would carry much more weight/value!
+3. **Build a taste profile** — The vectors of your two liked events are averaged into one profile vector. That average is your taste, in numbers.  This is the recommending aspect of our app.
+4. **Rank** — Every event is scored by cosine similarity to that profile, the two you liked are excluded intentionally by scoring the liked events to -1, thus allowing for a top 5 are returned instead of a top 7 (with your two events liked attached).
 
-Example: like Spektral Groove: Deep House Night (id 1) and House Classics: Vinyl Only (id 5), and you get five house events back — ids 11, 15, 23, 19, 9 — in similarity order.
+For myself, a collective named Spektral Groove who are very much unknown and run by a group of friends of mine would benefit greatly if people sought events like theres as alternative options to much more globalized/popular events that may cost a lot of money or not exactly hit the mark of what a user is looking for.
+Example: if you liked Spektral Groove: Deep House Night (id 1) and House Classics: Vinyl Only (id 5),  you in turn are recommended five house events back — ids 11, 15, 23, 19, 9 — in similarity order.
 
 ## Architecture
 
@@ -34,7 +35,7 @@ data/events.csv
 - **Frontend:** React + Vite, in `frontend/` in the same repo, deployed on Vercel. It fetches the event list, lets you pick exactly two liked events, calls the API, and shows the five recommendations as cards.
 - **Tests:** pytest, 4 tests — recommender logic and the API endpoint, including the error case for an unknown event id. They run automatically on every push via GitHub Actions (`.github/workflows/test.yml`).
 
-Note: the backend runs on Render's free tier, so the first load of the live demo can take up to a minute while it wakes up.
+Important Note: the backend runs on Render's `free tier`, so the first load of the live demo can take up to a minute while it wakes up.
 
 ## API
 
@@ -42,7 +43,7 @@ Note: the backend runs on Render's free tier, so the first load of the live demo
 - `GET /recommend?liked=1,5` — 5 recommended events, most similar first
     - Returns `400` for a missing, non-numeric, or unknown liked id, instead of crashing
 
-## Run it locally
+## If you wish to run it locally
 
 You need two terminals — one for the backend, one for the frontend.
 
@@ -75,7 +76,7 @@ pytest
 
 ## Data
 
-`data/events.csv` is a starter dataset I made for this project: 24 invented Denver events. The venues are real Denver venues, and a couple of the names are borrowed from shows I've actually been to, but the listings, prices, and tags are made up — there is no date column, so these aren't real upcoming shows.
+`data/events.csv` is a starter dataset I made for this project: 24 invented Denver events. The venues are real Denver venues, and a couple of the names are borrowed from shows I've actually been to, but the listings, prices, and tags are made up, notice there is no date column, so these aren't real upcoming shows.
 
 I started with a small, clean dataset on purpose, so the recommender logic could be built and tested without dealing with API keys, rate limits, or messy real-world data first. The next step is swapping `load_events()` to pull from a real source (Ticketmaster / Eventbrite API, later Postgres). Only the data source changes — the recommender, API, and frontend stay the same.
 
@@ -85,3 +86,4 @@ In college, I had a professor that would go on and on about different algorithms
 
 - **Using real data** — Initially, you will notice my CSV file is using fake events, this is intentional to showcase skills using Python, Pandas, scikit-learn.  So naturally the next step would be to swap the CSV for some live event source or sources, in Colorado, that would be Shotgun, LiveNation, AXS, TicketMaster, with a heavy emphasis on Shotgun or AXS.  Shotgun's native API is restricted to event organizers who want to sync their event or ticketing data with external tooling.
 - **Incorporating what I would call v2 - AI inclusion** — Incorporating natural-language queries like, "hey underground, find me a progressive house event this weekend"), RAG (Retrieval Augmented Generation) over real event data and perhaps an LLM that can give thorough, robust explanations as to *why* particular events are recommended with some evaluation to show whether the AI layer actually helps could benefit a lot.
+
