@@ -79,7 +79,9 @@ pytest
 
 I started with a small, clean dataset on purpose, so the recommender logic could be built and tested without dealing with API keys, rate limits, or messy real-world data first. The next step is swapping `load_events()` to pull from a real source (Ticketmaster / Eventbrite API, later Postgres). Only the data source changes — the recommender, API, and frontend stay the same.
 
-## What's next
+## So what's next? Or how could I carry this project further.
 
-- **Real data** — swap the CSV for a live event source
-- **v2, AI-native** — natural-language queries ("find me a chill house event this weekend"), RAG with embeddings + retrieval over the real event data, an LLM explaining *why* each event was recommended, and evaluation (precision@5) to show whether the AI layer actually helps
+In college, I had a professor that would go on and on about different algorithms and there implementations and at the end of each lesson he would say "but can we do better?"  This has always stuck with me and I mention this at the end of every project README in these exact words, can we do better?  What would come next?
+
+- **Using real data** — Initially, you will notice my CSV file is using fake events, this is intentional to showcase skills using Python, Pandas, scikit-learn.  So naturally the next step would be to swap the CSV for some live event source or sources, in Colorado, that would be Shotgun, LiveNation, AXS, TicketMaster, with a heavy emphasis on Shotgun or AXS.  Shotgun's native API is restricted to event organizers who want to sync their event or ticketing data with external tooling.
+- **Incorporating what I would call v2 - AI inclusion** — Incorporating natural-language queries like, "hey underground, find me a progressive house event this weekend"), RAG (Retrieval Augmented Generation) over real event data and perhaps an LLM that can give thorough, robust explanations as to *why* particular events are recommended with some evaluation to show whether the AI layer actually helps could benefit a lot.
