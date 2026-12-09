@@ -32,15 +32,15 @@ data/events.csv
 ```
 
 - **Backend:** Python, Pandas, scikit-learn, FastAPI, deployed on Render at https://underground-53qd.onrender.com/. The event list and TF-IDF matrix are loaded once at startup, not per request.
-- **Frontend:** React + Vite, in `frontend/` in the same repo, deployed on Vercel. It fetches the event list, lets you pick exactly two liked events, calls the API, and shows the five recommendations as cards.
+- **Frontend:** React + Vite, in `frontend/` in the same repo, deployed on Vercel. It fetches the event list, lets you search and filter by genre, pick exactly two liked events, calls the API, and shows the five recommendations as cards, each with its tags and what it matched on.
 - **Tests:** pytest, 4 tests — recommender logic and the API endpoint, including the error case for an unknown event id. They run automatically on every push via GitHub Actions (`.github/workflows/test.yml`).
 
 Important Note: the backend runs on Render's `free tier`, so the first load of the live demo can take up to a minute while it wakes up.
 
 ## API
 
-- `GET /events` — all 24 events: `id`, `title`, `genre`, `venue`, `price`
-- `GET /recommend?liked=1,5` — 5 recommended events, most similar first
+- `GET /events` — all 24 events: `id`, `title`, `genre`, `venue`, `tags`, `price`
+- `GET /recommend?liked=1,5` — 5 recommended events, most similar first, each with `tags`
     - Returns `400` for a missing, non-numeric, or unknown liked id, instead of crashing
 
 ## If you wish to run it locally
@@ -88,5 +88,5 @@ In college, I had a professor that would go on and on about different algorithms
 - **Incorporating what I would call v2 - AI inclusion** — Incorporating natural-language queries like, "hey underground, find me a progressive house event this weekend"), RAG (Retrieval Augmented Generation) over real event data and perhaps an LLM that can give thorough, robust explanations as to *why* particular events are recommended with some evaluation to show whether the AI layer actually helps could benefit a lot.
 
 
-NOTES: Built entirely by myself (Carlos Valdez) with AI-assisted development to showcase incorporation into workflow.  I wrote, reviewed, and tested AI-assisted code and can walk through this application! -- the TF-IDF recommmender, the FASTAPI backend, the React frontend, and the Render/Vercel deployment!  Expectations to implement AI into your daily coding routine is expected and perferred at most organizations in 2026+
+NOTES: Built by Carlos Valdez with AI-assisted development. I wrote, reviewed, and tested the code and can walk through every part — the TF-IDF recommender, the FastAPI backend, the React front end, and the Render/Vercel deployment.
 
