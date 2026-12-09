@@ -1,111 +1,54 @@
-:root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #fff;
-  --border: #e5e4e7;
-  --code-bg: #f4f3ec;
-  --accent: #aa3bff;
-  --accent-bg: rgba(170, 59, 255, 0.1);
-  --accent-border: rgba(170, 59, 255, 0.5);
-  --social-bg: rgba(244, 243, 236, 0.5);
-  --shadow:
-    rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px;
-
-  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --mono: ui-monospace, Consolas, monospace;
-
-  font: 18px/145% var(--sans);
-  letter-spacing: 0.18px;
-  color-scheme: light dark;
-  color: var(--text);
-  background: var(--bg);
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-
-  @media (max-width: 1024px) {
-    font-size: 16px;
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #9ca3af;
-    --text-h: #f3f4f6;
-    --bg: #16171d;
-    --border: #2e303a;
-    --code-bg: #1f2028;
-    --accent: #c084fc;
-    --accent-bg: rgba(192, 132, 252, 0.15);
-    --accent-border: rgba(192, 132, 252, 0.5);
-    --social-bg: rgba(47, 48, 58, 0.5);
-    --shadow:
-      rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
-  }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
+  background: #0b0b10;
+  color: #e5e7eb;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
-#root {
-  width: 1126px;
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: center;
-  border-inline: 1px solid var(--border);
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-}
+.app { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
 
-h1,
-h2 {
-  font-family: var(--heading);
-  font-weight: 500;
-  color: var(--text-h);
-}
+h1 { font-size: 42px; margin: 0 0 8px; letter-spacing: -1px; }
+h2 { font-size: 24px; margin: 32px 0 12px; }
+.subtitle { color: #9ca3af; margin: 0 0 24px; }
 
-h1 {
-  font-size: 56px;
-  letter-spacing: -1.68px;
-  margin: 32px 0;
-  @media (max-width: 1024px) {
-    font-size: 36px;
-    margin: 20px 0;
-  }
+.search-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 16px; }
+.search-input {
+  flex: 1; min-width: 220px; padding: 10px 14px; border-radius: 10px;
+  border: 1px solid #262633; background: #15151d; color: #e5e7eb; font-size: 16px;
 }
-h2 {
-  font-size: 24px;
-  line-height: 118%;
-  letter-spacing: -0.24px;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+.genre-btn {
+  padding: 8px 14px; border-radius: 999px; border: 1px solid #262633;
+  background: #15151d; color: #e5e7eb; cursor: pointer; font-size: 14px;
 }
-p {
-  margin: 0;
-}
+.genre-btn.active { background: #a855f7; border-color: #a855f7; color: white; }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
-  color: var(--text-h);
+.event-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
+.event-card {
+  background: #15151d; border: 1px solid #262633; border-radius: 14px;
+  padding: 16px; cursor: pointer; text-align: left; color: inherit;
+  font: inherit; transition: border-color 0.15s, transform 0.15s;
 }
+.event-card:hover { border-color: #7c3aed; transform: translateY(-2px); }
+.event-card.liked { border-color: #a855f7; background: #1e1533; }
+.event-card strong { font-size: 17px; display: block; margin-bottom: 6px; }
+.event-meta { color: #9ca3af; font-size: 14px; }
 
-code {
-  font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+.tag {
+  display: inline-block; font-size: 12px; padding: 3px 8px; border-radius: 999px;
+  background: #262633; color: #c4b5fd; margin: 8px 4px 0 0;
 }
+.liked-badge { color: #c084fc; font-weight: 600; }
+
+.btn-primary {
+  margin-top: 20px; padding: 12px 20px; border-radius: 10px; border: none;
+  background: #a855f7; color: white; font-size: 16px; font-weight: 600; cursor: pointer;
+}
+.btn-primary:disabled { background: #3f3f46; cursor: not-allowed; }
+
+.rec-card {
+  background: #15151d; border: 1px solid #7c3aed; border-radius: 14px;
+  padding: 16px; margin-bottom: 12px;
+}
+.error { color: #f87171; }
