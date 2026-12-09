@@ -68,7 +68,7 @@ export default function App() {
   return (
     /* Background dark */
     <div className="app">
-      <h1>Underground</h1>
+      <h1>UNDERGROUND</h1>
       <p>Pick 2 events you like, and we'll recommend 5 more.</p>
 
       {loading && <p>Loading events...</p>}
