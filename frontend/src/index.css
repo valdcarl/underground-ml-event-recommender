@@ -9,7 +9,20 @@ body {
 
 .app { max-width: 1080px; margin: 0 auto; padding: 32px 20px 64px; }
 
-h1 { font-size: 42px; margin: 0 0 8px; letter-spacing: -1px; }
+h1 {
+  display: block;
+  width: fit-content;
+  font-size: 42px;
+  margin: 0 auto 8px;
+  letter-spacing: -1px;
+  font-weight: 800;
+  color: #000;
+  background: #9ca3af;
+  border: 3px solid #fdba74;
+  border-radius: 12px;
+  padding: 8px 16px;
+}
+
 h2 { font-size: 24px; margin: 32px 0 12px; }
 .subtitle { color: #9ca3af; margin: 0 0 24px; }
 
@@ -22,7 +35,7 @@ h2 { font-size: 24px; margin: 32px 0 12px; }
   padding: 8px 14px; border-radius: 999px; border: 1px solid #262633;
   background: #15151d; color: #e5e7eb; cursor: pointer; font-size: 14px;
 }
-.genre-btn.active { background: #a855f7; border-color: #a855f7; color: white; }
+.genre-btn.active { background: #f97316; border-color: #f97316; color: white; }
 
 .event-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 16px; }
 .event-card {
@@ -30,25 +43,25 @@ h2 { font-size: 24px; margin: 32px 0 12px; }
   padding: 16px; cursor: pointer; text-align: left; color: inherit;
   font: inherit; transition: border-color 0.15s, transform 0.15s;
 }
-.event-card:hover { border-color: #7c3aed; transform: translateY(-2px); }
-.event-card.liked { border-color: #a855f7; background: #1e1533; }
+.event-card:hover { border-color: #f97316; transform: translateY(-2px); }
+.event-card.liked { border-color: #f97316; background: #2a1a0f; }
 .event-card strong { font-size: 17px; display: block; margin-bottom: 6px; }
 .event-meta { color: #9ca3af; font-size: 14px; }
 
 .tag {
   display: inline-block; font-size: 12px; padding: 3px 8px; border-radius: 999px;
-  background: #262633; color: #c4b5fd; margin: 8px 4px 0 0;
+  background: #262633; color: #fdba74; margin: 8px 4px 0 0;
 }
-.liked-badge { color: #c084fc; font-weight: 600; }
+.liked-badge { color: #fb923c; font-weight: 600; }
 
 .btn-primary {
   margin-top: 20px; padding: 12px 20px; border-radius: 10px; border: none;
-  background: #a855f7; color: white; font-size: 16px; font-weight: 600; cursor: pointer;
+  background: #f97316; color: white; font-size: 16px; font-weight: 600; cursor: pointer;
 }
 .btn-primary:disabled { background: #3f3f46; cursor: not-allowed; }
 
 .rec-card {
-  background: #15151d; border: 1px solid #7c3aed; border-radius: 14px;
+  background: #15151d; border: 1px solid #f97316; border-radius: 14px;
   padding: 16px; margin-bottom: 12px;
 }
 .error { color: #f87171; }
