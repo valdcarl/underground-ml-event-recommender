@@ -3,6 +3,11 @@
 [![Tests](https://github.com/valdcarl/underground-ml-event-recommender/actions/workflows/test.yml/badge.svg)](https://github.com/valdcarl/underground-ml-event-recommender/actions/workflows/test.yml)
 
 **Live demo:** https://underground-ml-event-recommender.vercel.app/
+Video provided for those who are unable to access.
+
+https://github.com/user-attachments/assets/6fbf3b49-0797-44d2-a1a0-d4a61d212499
+
+
 
 A Denver music-event recommender. Pick two events you like, and Underground recommends five more you'll probably like too.
 
